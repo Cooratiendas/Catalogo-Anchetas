@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de Anchetas Navideñas 2025 - Cooratiendas Olaya. Las mejores anchetas para esta Navidad.">
+    <title>Anchetas Navideñas 2025 | Cooratiendas Olaya</title>
+    <style>
+        /* ============================================ */
+        /* VARIABLES CSS - Facilita cambios de diseño  */
+        /* ============================================ */
+        :root {
+            /* Colores principales - PALETA NAVIDEÑA */
+            --color-cafe-claro: #F5F5F0;
+            --color-cafe-medio: #C41E3A;
+            --color-verde-pino: #0D5C3C;
+            --color-dorado: #D4AF37;
+            --color-dorado-oscuro: #C4961A;
+            --color-blanco-hueso: #FDFBF0;
+            --color-crema: #FFF9F0;
+            --color-rojo-precio: #C41E3A;
+            
+            /* Sombras */
+            --sombra-suave: 0 10px 30px rgba(196, 30, 58, 0.15);
+            --sombra-elevada: 0 15px 40px rgba(212, 175, 55, 0.4);
+            --sombra-header: 0 8px 32px rgba(0, 0, 0, 0.3);
+            
+            /* Espaciados */
+            --espacio-xs: 10px;
+            --espacio-sm: 20px;
+            --espacio-md: 30px;
+            --espacio-lg: 40px;
+            
+            /* Bordes */
+            --borde-redondeado: 15px;
+            --borde-redondeado-xl: 20px;
+            
+            /* Transiciones */
+            --transicion-suave: all 0.3s ease;
+        }
+
+        /* ============================================ */
+        /* RESET Y ESTILOS BASE                        */
+        /* ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #F5F5F0 0%, #E8E3D6 70%, #D4C4B0 100%);
+            min-height: 100vh;
+            padding: var(--espacio-sm);
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        /* ============================================ */
+        /* ANIMACIÓN DE FONDO DECORATIVA               */
+        /* ============================================ */
+        .decor-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .decor-icon {
+            position: absolute;
+            color: #C41E3A;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            will-change: transform;
+            transition: transform 0.3s ease;
+        }
+
+        .decor-icon:hover {
+            transform: scale(1.5) rotate(360deg);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                transform: translateX(5vw) rotate(72deg);
+                opacity: 0.8;
+            }
+            40% {
+                transform: translateX(-5vw) rotate(144deg);
+            }
+            60% {
+                transform: translateX(5vw) rotate(216deg);
+            }
+            80% {
+                transform: translateX(-5vw) rotate(288deg);
+            }
+            100% {
+                transform: translateY(110vh) translateX(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================ */
+        /* CONTENEDOR PRINCIPAL                        */
+        /* ============================================ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================ */
+        /* HEADER - Banner superior                    */
+        /* ============================================ */
+        header {
+            width: 100%;
+            height: auto;
+            margin-bottom: var(--espacio-lg);
+            border-radius: var(--borde-redondeado-xl);
+            box-shadow: var(--sombra-header);
+            overflow: hidden;
+            background: transparent;
+            animation: slideDown 1s ease-out;
+        }
+
+        header img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        header:hover img {
+            transform: scale(1.02);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================ */
+        /* TÍTULO PRINCIPAL                            */
+        /* ============================================ */
+        .main-title {
+            text-align: center;
+            font-size: clamp(1.8em, 4vw, 3em);
+            margin-bottom: 5px;
+            color: #C41E3A;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 2px;
+        }
+
+        .main-title .highlight {
+            color: #0D5C3C;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: clamp(1em, 2vw, 1.3em);
+            font-style: italic;
+            color: #D4AF37;
+            margin-bottom: var(--espacio-lg);
+        }
+
+        .subtitle::before,
+        .subtitle::after {
+            content: '🎄';
+            font-size: 0.9em;
+            color: #0D5C3C;
+            margin: 0 5px;
+        }
+
+        /* ============================================ */
+        /* GRID DE PRODUCTOS                           */
+        /* ============================================ */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--espacio-md);
+            margin-bottom: var(--espacio-lg);
+        }
+
+        /* ============================================ */
+        /* TARJETA DE PRODUCTO                         */
+        /* ============================================ */
+        .product-card {
+            background: var(--color-blanco-hueso);
+            border-radius: var(--borde-redondeado);
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion-suave);
+            animation: fadeInUp 0.6s ease-out backwards;
+            position: relative;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+        .product-card:nth-child(7) { animation-delay: 0.7s; }
+        .product-card:nth-child(8) { animation-delay: 0.8s; }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--sombra-elevada);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Imagen del producto */
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #2F6B4F 0%, #0D5C3C 50%, #C41E3A 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease, filter 0.3s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1) rotate(2deg);
+            filter: brightness(1.1);
+        }
+
+        .product-image-placeholder {
+            font-size: 80px;
+        }
+
+        /* Efecto shimmer en placeholder */
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.05) 10px,
+                rgba(255, 255, 255, 0.05) 20px
+            );
+            animation: shimmer 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50%, 50%); }
+        }
+
+        /* Contenido de la tarjeta */
+        .product-content {
+            padding: 25px;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #C41E3A 0%, #A01828 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: var(--espacio-xs);
+            box-shadow: 0 2px 8px rgba(196, 30, 58, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .product-name {
+            font-size: 1.6em;
+            color: #0D5C3C;
+            margin-bottom: var(--espacio-xs);
+            font-weight: bold;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .product-card:hover .product-name {
+            color: #C41E3A;
+            transform: translateX(5px);
+        }
+
+        .product-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        /* Lista de productos incluidos */
+        .product-items {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F4 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #0D5C3C;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .product-items {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(13, 92, 60, 0.2);
+        }
+
+        .product-items h4 {
+            color: #0D5C3C;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .product-items ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .product-items li {
+            padding: 4px 0;
+            font-size: 0.9em;
+            color: #444;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .product-items li:hover {
+            transform: translateX(5px);
+            color: #0D5C3C;
+        }
+
+        /* Precio del producto */
+        .product-price {
+            font-size: 2em;
+            color: #C41E3A;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #FFF9E6 0%, #F4E4C1 50%, #FFFAF0 100%);
+            border-radius: 8px;
+            box-shadow: inset 0 2px 5px rgba(212, 175, 55, 0.3);
+            border: 2px solid #D4AF37;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-price::before {
+            content: '✨';
+            position: absolute;
+            left: 10px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .product-price::after {
+            content: '✨';
+            position: absolute;
+            right: 10px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .product-price {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .product-card:hover .product-price::before,
+        .product-card:hover .product-price::after {
+            opacity: 1;
+            animation: sparkle 1s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+                opacity: 0.5;
+            }
+        }
+
+        /* ============================================ */
+        /* SECCIÓN DE CONTACTO                         */
+        /* ============================================ */
+        .contact-section {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFF9F0 100%);
+            padding: var(--espacio-lg);
+            border-radius: var(--borde-redondeado);
+            text-align: center;
+            box-shadow: var(--sombra-suave);
+            border: 3px solid #D4AF37;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .contact-section h2 {
+            color: #C41E3A;
+            margin-bottom: var(--espacio-sm);
+            font-size: 2em;
+            animation: bounceIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .contact-section h2::before,
+        .contact-section h2::after {
+            content: '🎄';
+            font-size: 0.8em;
+            color: #0D5C3C;
+            margin: 0 5px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: var(--espacio-md);
+            flex-wrap: wrap;
+            margin-top: var(--espacio-sm);
+        }
+
+        /* Botones de contacto */
+        .contact-button {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--espacio-xs);
+            transition: var(--transicion-suave);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .contact-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .contact-button:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        .contact-button[href^="tel"] {
+            background: linear-gradient(135deg, #D4AF37 0%, #C4961A 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            animation: wobble 3s ease-in-out infinite;
+        }
+
+        .contact-button[href^="tel"]:hover {
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.6);
+            animation: none;
+        }
+
+        @keyframes wobble {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(3deg);
+            }
+            75% {
+                transform: rotate(-3deg);
+            }
+        }
+
+        /* ============================================ */
+        /* RESPONSIVIDAD - Adaptación a móviles       */
+        /* ============================================ */
+        @media (max-width: 768px) {
+            body {
+                padding: var(--espacio-xs);
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: var(--espacio-sm);
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .product-image {
+                height: 250px;
+            }
+
+            .product-content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-image {
+                height: 200px;
+            }
+
+            .contact-section {
+                padding: 25px 15px;
+            }
+
+            .contact-button {
+                padding: 12px 25px;
+                font-size: 0.9em;
+            }
+        }
+
+        /* ============================================ */
+        /* OPTIMIZACIÓN DE RENDIMIENTO                 */
+        /* ============================================ */
+        /* Reducir animaciones en dispositivos de bajo rendimiento */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Optimización de fuentes */
+        @media print {
+            .decor-container {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================ -->
+    <!-- CAPA DE DECORACIÓN ANIMADA                  -->
+    <!-- ============================================ -->
+    <div class="decor-container" aria-hidden="true">
+        <!-- Iconos navideños animados cayendo -->
+        <span class="decor-icon" style="font-size: 18px; left: 10%; animation-duration: 15s; animation-delay: 0s;">🎄</span>
+        <span class="decor-icon" style="font-size: 12px; left: 20%; animation-duration: 20s; animation-delay: 2s; color: #D4AF37;">🌟</span>
+        <span class="decor-icon" style="font-size: 20px; left: 35%; animation-duration: 10s; animation-delay: 1s;">🎄</span>
+        <span class="decor-icon" style="font-size: 15px; left: 50%; animation-duration: 18s; animation-delay: 4s; color: #D4AF37;">✨</span>
+        <span class="decor-icon" style="font-size: 10px; left: 65%; animation-duration: 13s; animation-delay: 3s;">🎄</span>
+        <span class="decor-icon" style="font-size: 22px; left: 80%; animation-duration: 22s; animation-delay: 5s; color: #D4AF37;">🌟</span>
+        <span class="decor-icon" style="font-size: 16px; left: 90%; animation-duration: 17s; animation-delay: 7s;">🎅</span>
+        <span class="decor-icon" style="font-size: 14px; left: 5%; animation-duration: 16s; animation-delay: 9s; color: #D4AF37;">✨</span>
+        <span class="decor-icon" style="font-size: 19px; left: 25%; animation-duration: 11s; animation-delay: 1s;">🎄</span>
+        <span class="decor-icon" style="font-size: 11px; left: 45%; animation-duration: 19s; animation-delay: 6s; color: #D4AF37;">🌟</span>
+        <span class="decor-icon" style="font-size: 25px; left: 70%; animation-duration: 9s; animation-delay: 2s;">🎁</span>
+        <span class="decor-icon" style="font-size: 17px; left: 15%; animation-duration: 14s; animation-delay: 8s; color: #D4AF37;">✨</span>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- CONTENEDOR PRINCIPAL                        -->
+    <!-- ============================================ -->
+    <div class="container">
+        <!-- Banner del encabezado -->
+        <header>
+            <img src="header2.png" alt="Banner Cooratiendas Olaya">
+        </header>
+
+        <!-- Título principal -->
+        <h1 class="main-title">
+                    
+        </h1>
+        <p class="subtitle"></p>
+
+        <!-- ============================================ -->
+        <!-- GRID DE PRODUCTOS - 8 ANCHETAS              -->
+        <!-- ============================================ -->
+        <div class="products-grid">
+            <!-- Producto 1: Ancheta Tradicional -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="ancheta-navidena.png" alt="Ancheta Tradicional con productos navideños">
+                </div>
+                <div class="product-content">
+                    <span class="badge">⭐️ CLÁSICA</span>
+                    <h3 class="product-name">1. Ancheta Tradicional</h3>
+                    <p class="product-description">Perfecta para compartir en familia. Incluye lo mejor de la temporada navideña.</p>
+                    <div class="product-items">
+                        <h4>Incluye:</h4>
+                        <ul>
+                         <li>Galleta navideña Mi Día 200g</li>
+                            <li>Vino Can Moscatel 750ml</li>
+                            <li>Natilla Kavid Coco 300g</li>
+                            <li>Lonja La Estrella 320g</li>
+                            <li>Millos 35g</li>
+                        </ul>
+                    </div>
+                    <div class="product-price">💰 $20.000</div>
+                </div>
+            </article>
+           
+           
+            <!-- Producto 2: Ancheta Premium -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="2.png" alt="Ancheta Premium con productos gourmet">
+                </div>
+                <div class="product-content">
+                    <span class="badge">👑 PREMIUM</span>
+                    <h3 class="product-name">2. Ancheta Premium</h3>
+                    <p class="product-description">Ideal para clientes especiales y colaboradores. Presentación elegante con productos gourmet.</p>
+                    <div class="product-items">
+                        <h4>Incluye:</h4>
+                        <ul>
+                            <li> Duraznos Pierrot*280G </li>
+                            <li> Lonja*230G La estrella</li>
+                            <li> Natilla Kavid*225G </li>
+                            <li>Galletas Mi Dia*3t tacos</li>
+                            <li> Vino Can moscatel*750ml </li>
+                            <li> Galleta Navideña Mi Dia*200G </li>
+                            <li> Frugal mermelada fresa*200G    </li>
+                            <li> Arreglo Navideño </li>
+                        </ul>
+                    </div>
+                    <div class="product-price">💰 $30.100</div>
+                </div>
+            </article>
+
+            
+
+            <!-- Producto 3: Ancheta personlizada -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="imagenes/ancheta-3.png" alt="Ancheta Deluxe con productos elegibles">
+                </div>
+                <div class="product-content">
+                    <span class="badge">💎 DELUXE</span>
+                    <h3 class="product-name">3. Ancheta personlizada </h3>
+                    <p class="product-description">La opción más exclusiva para ocasiones especiales. Productos selectos de la más alta calidad.</p>
+                    <div class="product-items">
+                        <h4>Incluye:</h4>
+                        <ul>
+                            <li>Productos elegidos al gusto </li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                        </ul>
+                    </div>
+                    <div class="product-price">💰?</div>
+                </div>
+            </article>
+
+            <!-- Producto 4: Ancheta -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="60500.png" alt="Ancheta con productos navideños">
+                </div>
+                <div class="product-content">
+                    <span class="badge">🎁 ESPECIAL</span>
+                    <h3 class="product-name">4. Ancheta</h3>
+                    <p class="product-description">Selección especial de productos navideños para compartir en familia.</p>
+                    <div class="product-items">
+                        <h4>Incluye:</h4>
+                        <ul>
+                            <li>Gelatina Cooratiendas 3 sobres</li>
+                            <li>Masmelos Millos 145g</li>
+                            <li>Vino Valdemoro </li>
+                            <li>Mermelada mora 200g</li>
+                            <li>Galleta Mi Día 3 tacos</li>
+                            <li>Natilla tradicional Cooratiendas</li>
+                            <li>Arequipe Manjar*200G </li>
+                            <li>Salchicha DAN 150g</li>
+                            <li>Galletas navideña Cooratiendas</li>
+                            <li>Mani con sal Fritolay 180g</li>
+                            <li>Duraznos Cooratiendas 820g</li>
+                            <li>Arreglo navideño</li>
+                        </ul>
+                    </div>
+                    <div class="product-price">💰 $61.000</div>
+                </div>
+            </article>
+
+            <!-- Producto 5: Ancheta -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="ancheta6.png"alt="Ancheta con productos premium">
+                </div>
+                <div class="product-content">
+                    <span class="badge">⭐ PREMIUM</span>
+                    <h3 class="product-name">5. Ancheta </h3>
+                    <p class="product-description">Ancheta completa con productos selectos de la más alta calidad.</p>
+                    <div class="product-items">
+                        <h4>Incluye:</h4>
+                        <ul>
+                            <li>Duraznos Cooratiendas 820g</li>
+                            <li>Vino candiota moscatel 750ml</li>
+                            <li>Galleta dulce aguinaldo</li>
+                            <li>Natilla coco Cooratiendas</li>
+                            <li>Galleta Mi Día 3 tacos</li>
+                            <li>Masmelos Millos 145g</li>
+                            <li>Manjar blanco 200g</li>
+                            <li>Maiz tierno 246g</li>
+                            <li>Mermelada piña 200g</li>
+                            <li>Gelatina Cooratiendas 3 sobres</li>
+                            <li>Papas de pollo Super Ricas 105g</li>
+                            <li>Salchichas Ronda 380g</li>
+                            <li>Arreglo navideño</li>
+                        </ul>
+                    </div>
+                    <div class="product-price">💰 $75.500</div>
+                </div>
+            </article>
+
+            <!-- Producto 6: Ancheta -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="oficial-removebg-preview.png"Ancheta con productos variados">
+                </div>
+                <div class="product-content">
+                    <span class="badge">🛒 MERCADO </span>
+                    <h3 class="product-name">6. Ancheta  </h3>
+                    <p class="product-description">Ancheta tipo mercado con productos esenciales y deliciosos para toda la familia.</p>
+                    <div class="product-items">
+                        <h4>Incluye:</h4>
+                        <ul>
+                            <li>Azucar blanco Providencia 1kg</li>
+                            <li>Arroz Cooratiendas</li>
+                            <li>Lenteja Cooratiendas 500g</li>
+                            <li>Frijol nima Cooratiendas 500g</li>
+                            <li>Doña arepa </li>
+                            <li>Aceite visa soya 900ml </li>
+                            <li>Panelon el Palmar 1600g</li>
+                            <li>Sardinas Don sancho 425g</li>
+                            <li>Salchichas Ronda 380g</li>
+                            <li>Atun lomitos en aceite 175g</li>
+                            <li>Maiz tierno 246g</li>
+                            <li>Chocolate kavid tradicional 250g</li>
+                            <li>Conchas Nieve 250g</li>
+                            <li>Pasta Nieve 250g</li>
+                            <li>Gelatina Cooratiendas 3 sobres</li>
+                            <li>Maiz pira Maritza 460g</li>
+                            <li>Arreglo navideño</li>
+                        </ul>
+                    </div>
+                    <div class="product-price">💰 $80.000</div>
+                </div>
+            </article>
+
+          <!-- Producto 7: Ancheta  -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src= "ancheta7.png"Ancheta  con productos tradicionales">
+                </div>2
+                <div class="product-content">
+                    <span class="badge">🌟 TRADICIONAL</span>
+                    <h3 class="product-name">7. Ancheta </h3>
+                    <p class="product-description">Perfecta combinación de productos tradicionales colombianos para celebrar.</p>
+                    <div class="product-items">
+                        <h4>Incluye:</h4>
+                        <ul>
+                            <li>Vino candiota moscatel 750ml</li>
+                            <li>Galleta MI DIA 3 tacos</li>
+                            <li>Natilla coco Cooratiendas</li>
+                            <li>Masmelos Millos 145g</li>
+                            <li>Salchichas Ronda 380g</li>
+                            <li>Atun lomitos en aceite 175g</li>
+                            <li>Manjar blanco 200g</li>
+                            <li>Salsa de tomate 200g</li>
+                            <li>Mayonesa Compan 200g</li>
+                            <li>Lonja la estrella 230g</li>
+                            <li>Mermelada Frugal fresa 200g</li>
+                            <li>Duraznos Cooratiendas 820g</li>
+                            <li>Bolsa Feliz Navidad 200g</li>
+                            <li>Papas de pollo Super Ricas 105g</li>
+                            <li>Sardinas Don Sancho 425g</li>
+                            <li>Maiz tierno 246g</li>
+                            <li>Gelatina Cooratiendas 3 sobres</li>
+                            <li>Arreglo navideño</li>
+                        </ul>
+                    </div>
+                    <div class="product-price">💰 $95.000</div>
+                </div>
+            </article>
+
+
+
+      
+
+
+
+
+            <!-- Producto 8: Ancheta (Taza Plastica) -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="8.png" alt="Ancheta  super completa">
+                </div>
+                <div class="product-content">
+                    <span class="badge">👑 PREMIUM PLUS</span>
+                    <h3 class="product-name">8. Ancheta </h3>
+                    <p class="product-description">Nuestra ancheta más completa con gran variedad de productos premium.</p>
+                    <div class="product-items">
+                        <h4>Incluye:</h4>
+                        <ul>
+                            <li>Papas de pollo Super Ricas 105g</li>
+                            <li>Galleta Mi Día 3 tacos</li>
+                            <li>Arequipe Alqueria 220g</li>
+                            <li>Mani con sal Fritolay 180g</li>
+                            <li>Mermelada Tutti Frutti 200g</li>
+                            <li>Mayonesa Compan 200g</li>
+                            <li>Salsa de tomate 200g</li>
+                            <li>Duraznos Cooratiendas 820g</li>
+                            <li>Masmelos Millos 145g</li>
+                            <li>Galletas navideñas Colombina</li>
+                            <li>Vino Sansón</li>
+                            <li>Natilla maracuya La Abuela 300g</li>
+                            <li>Salchichas Ronda 380g</li>
+                            <li>Arreglo navideño</li>
+                        </ul>
+                    </div>
+                    <div class="product-price">💰 $119.500</div>
+                </div>
+            </article>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- SECCIÓN DE CONTACTO                         -->
+        <!-- ============================================ -->
+        <section class="contact-section">
+            <h2>🎄 ¡Haz tu pedido ahora! 🎄</h2>
+            <p style="color: #666; margin-bottom: 20px; font-size: 1.1em;">
+                Entregas en toda la ciudad • Pedidos mínimos de 5 anchetas para envío gratis<br>
+                <strong>Descuentos especiales por volumen</strong>
+            </p>
+            <div class="contact-info">
+                <a href="https://wa.me/573213771915" class="contact-button" aria-label="Contactar por WhatsApp">
+                    📱 WhatsApp
+                </a>
+                <a href="tel:+573213771915" class="contact-button" aria-label="Llamar por teléfono">
+                    📞 Llamar
+                </a>
+            </div>
+            <p style="margin-top: 25px; color: #888; font-size: 0.9em;">
+                Pedidos con 48 horas de anticipación • Métodos de pago: Efectivo, Transferencia, Tarjeta
+            </p>
+        </section>
+    </div>
+</body>
+</html>
+
+           
