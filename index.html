@@ -330,7 +330,7 @@ const MATRIMONIOS = [
 
 /* Productos que salen en "Arma tu ancheta" (sin precio). Agrega o quita los que quieras. */
 const PRODUCTOS_ARMAR = [
-  "Vino con alcohol","Vino sin alcohol","Galletas Mi Día 3 tacos","Galleta navideña","Natilla","Arequipe",
+  "Vino","Galletas Mi Día 3 tacos","Galleta navideña","Natilla","Arequipe",
   "Masmelos","Duraznos en almíbar","Mermelada","Gelatina x 3","Maní","Papas de paquete",
   "Salchichas","Atún","Sardinas","Salsa de tomate","Mayonesa","Colaciones",
   "Arroz","Aceite","Azúcar","Panela","Chocolate de mesa","Pasta","Fríjol","Lenteja"
@@ -434,7 +434,7 @@ const PRODUCTOS_ARMAR = [
     <div class="contenedor">
       <p class="eyebrow">Listas para regalar</p>
       <h2 id="t-catalogo">Escoge tu ancheta</h2>
-      <p class="sub">Toca <b>"Ver qué trae"</b> para ver todos los productos. Todas llevan su vino y tú decides si con o sin alcohol.</p>
+      <p class="sub">Toca <b>"Ver qué trae"</b> para ver todos los productos que lleva cada una.</p>
 
       <div class="filtros" role="search">
         <div class="campo">
@@ -482,7 +482,7 @@ const PRODUCTOS_ARMAR = [
         <p class="sub">Escoge lo que quieres que lleve y nosotros te la armamos. El precio es la suma de los productos más la presentación (coca plástica o balde), y te lo confirmamos por WhatsApp antes de prepararla.</p>
         <ul class="check-lista">
           <li>Sin pedido mínimo: desde 1 hasta las que necesites</li>
-          <li>Vino con o sin alcohol, como prefieras</li>
+          <li>Tú escoges los productos y la presentación</li>
           <li>¿Prefieres escoger tú mismo? Te esperamos en la tienda</li>
         </ul>
       </div>
@@ -545,7 +545,7 @@ const PRODUCTOS_ARMAR = [
         <div><label for="empCant">¿Cuántas anchetas necesitas?</label><input type="number" id="empCant" min="1" inputmode="numeric" placeholder="Ej: 30"></div>
         <div><label for="empPres">Presupuesto por ancheta</label><input type="text" id="empPres" placeholder="Ej: $50.000"></div>
         <div><label for="empFecha">¿Para cuándo las necesitas?</label><input type="date" id="empFecha"></div>
-        <div><label for="empNotas">Algo más que debamos saber</label><textarea id="empNotas" rows="2" placeholder="Ej: con vino sin alcohol, entrega en otra dirección…"></textarea></div>
+        <div><label for="empNotas">Algo más que debamos saber</label><textarea id="empNotas" rows="2" placeholder="Ej: entrega en otra dirección, tarjeta con el nombre de la empresa…"></textarea></div>
         <p class="oculto" id="empError" role="alert" style="color:var(--rojo);font-weight:800;margin:0">Escribe el nombre de la empresa.</p>
         <button class="btn btn-wa btn-bloque" type="submit">Pedir cotización por WhatsApp</button>
       </form>
@@ -598,7 +598,7 @@ const PRODUCTOS_ARMAR = [
   <div class="contenedor">
     <p class="gracias">¡Feliz Navidad, vecino!</p>
     <p><b>COORATIENDAS EL PROVEEDOR</b> · Calle 28 Sur #19F-21 Sur, Olaya Herrera, Bogotá · WhatsApp y teléfono: 321 377 1915</p>
-    <p class="legal">Prohíbase el expendio de bebidas embriagantes a menores de edad (Ley 124 de 1994). El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986). Los vinos con alcohol solo se venden a mayores de 18 años.</p>
+    <p class="legal">Prohíbase el expendio de bebidas embriagantes a menores de edad (Ley 124 de 1994). El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986). Las anchetas con vino solo se venden a mayores de 18 años.</p>
     <p>Precios en pesos colombianos. Las imágenes son de referencia. Productos sujetos a disponibilidad: si algo se agota, lo cambiamos por uno de igual o mayor valor y te avisamos antes.</p>
   </div>
 </footer>
@@ -724,7 +724,7 @@ const PRODUCTOS_ARMAR = [
   function agregar(id, cant){
     cant = Math.max(1, parseInt(cant) || 1);
     const ex = carrito.find(i => i.id === id);
-    if(ex) ex.cant += cant; else carrito.push({id, cant, vino:"Con alcohol"});
+    if(ex) ex.cant += cant; else carrito.push({id, cant});
     guardar(); pintarCarrito();
     const c = $("#contador"); c.classList.remove("salta"); void c.offsetWidth; c.classList.add("salta");
     anunciar(cant + " " + buscarA(id).nombre + " agregada a tu pedido");
@@ -744,7 +744,6 @@ const PRODUCTOS_ARMAR = [
       return '<div class="item"><div><h3>' + esc(nombreCorto(a)) + '</h3><span class="numero">' + fmt(a.precio) + ' c/u</span></div><b style="white-space:nowrap">' + fmt(a.precio * i.cant) + '</b>' +
         '<div class="acc"><div class="cantidad"><button type="button" data-menos="' + idx + '" aria-label="Quitar una">−</button>' +
         '<input type="number" min="1" value="' + i.cant + '" data-cant="' + idx + '" aria-label="Cantidad de ' + esc(a.nombre) + '"><button type="button" data-mas="' + idx + '" aria-label="Agregar una">+</button></div>' +
-        '<label class="sr" for="vino' + idx + '">Vino</label><select id="vino' + idx + '" data-vino="' + idx + '"><option value="Con alcohol"' + (i.vino === "Con alcohol" ? " selected" : "") + '>Vino con alcohol</option><option value="Sin alcohol"' + (i.vino === "Sin alcohol" ? " selected" : "") + '>Vino sin alcohol</option></select>' +
         '<button type="button" class="quitar" data-quitar="' + idx + '">Quitar</button></div></div>';
     }).join("");
     $("#totalCarrito").textContent = fmt(carrito.reduce((s, i) => s + buscarA(i.id).precio * i.cant, 0));
@@ -763,7 +762,6 @@ const PRODUCTOS_ARMAR = [
   $("#itemsCarrito").addEventListener("change", e => {
     const d = e.target.dataset;
     if(d.cant !== undefined) carrito[d.cant].cant = Math.max(1, parseInt(e.target.value) || 1);
-    if(d.vino !== undefined) carrito[d.vino].vino = e.target.value;
     guardar(); pintarCarrito();
   });
 
@@ -786,7 +784,7 @@ const PRODUCTOS_ARMAR = [
     const totalCant = carrito.reduce((s, i) => s + i.cant, 0);
     const total = carrito.reduce((s, i) => s + buscarA(i.id).precio * i.cant, 0);
     let m = "¡Hola Cooratiendas El Proveedor! 🎄 Quiero hacer este pedido:\n\n";
-    carrito.forEach(i => { const a = buscarA(i.id); m += "• " + i.cant + " x " + nombreCorto(a) + " – " + fmt(a.precio * i.cant) + " (vino " + i.vino.toLowerCase() + ")\n"; });
+    carrito.forEach(i => { const a = buscarA(i.id); m += "• " + i.cant + " x " + nombreCorto(a) + " – " + fmt(a.precio * i.cant) + "\n"; });
     m += "\nTotal: " + fmt(total) + (totalCant >= TIENDA.descuentoDesde ? " (antes del descuento por cantidad)" : "") + "\n";
     m += "\nNombre: " + nombre + "\nEntrega: " + entrega + (entrega === "Domicilio" ? " – " + dir : "");
     if($("#pedFecha").value) m += "\nPara el día: " + $("#pedFecha").value;
