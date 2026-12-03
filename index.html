@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<title>Anchetas Navideñas en Bogotá desde $27.000 | Cooratiendas El Proveedor – Olaya</title>
+<title>Anchetas Navideñas en Bogotá desde $27.000 | Cooratiendas Olaya</title>
 <meta name="description" content="Anchetas navideñas 2026 en Olaya Herrera, Bogotá. Desde $27.000, domicilio gratis cerca a la tienda y descuento para empresas desde 12 anchetas. Pide por WhatsApp 321 377 1915.">
 <meta name="theme-color" content="#0d4d2b">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Anchetas Navideñas 2026 – Cooratiendas El Proveedor">
+<meta property="og:title" content="Anchetas Navideñas 2026 – Cooratiendas Olaya">
 <meta property="og:description" content="Anchetas desde $27.000. Domicilio gratis cerca a Olaya. Pide por WhatsApp.">
 <meta property="og:locale" content="es_CO">
 <!-- Cuando tengas una foto bonita de las anchetas, súbela como portada.jpg y quita los comentarios de la línea de abajo -->
@@ -20,7 +20,7 @@
 {
   "@context": "https://schema.org",
   "@type": "GroceryStore",
-  "name": "Cooratiendas El Proveedor",
+  "name": "Cooratiendas Olaya",
   "description": "Supermercado de barrio en Olaya Herrera. Anchetas navideñas para familias y empresas.",
   "telephone": "+57 321 377 1915",
   "address": {"@type": "PostalAddress","streetAddress": "Calle 28 Sur #19F-21 Sur","addressLocality": "Bogotá","addressRegion": "Bogotá D.C.","addressCountry": "CO"},
@@ -317,7 +317,7 @@ const ANCHETAS = [
     presentacion:"Arreglo navideño", etiqueta:"", foto:"",
     productos:["Vino Casa del Rhin manzana 750 ml","Duraznos Sudespensa 820 g","Galleta navideña Caravana 200 g","Galletas Mi Día 3 tacos","Arequipe Alpina 220 g","Sardinas Don Sancho 425 g","Natilla de arequipe Mi Día 200 g","Maní Moto original 180 g","Masmelos de colores 120 g","Salchicha viena Rica 150 g","Atún en lomos en aceite Don Sancho 160 g","Mermelada San Jorge 200 g","Salsa de tomate San Jorge 170 g","Mayonesa San Jorge 170 g"] },
 
-  { id:"a10", numero:"10", codigo:"512", nombre:"Premium El Proveedor", precio:116000,
+  { id:"a10", numero:"10", codigo:"512", nombre:"Premium Cooratiendas", precio:116000,
     presentacion:"Balde plástico 11 L (reutilizable)", etiqueta:"La más completa", foto:"",
     productos:["Vino Casa del Rhin manzana 750 ml","Duraznos Sudespensa 820 g","Galletas Crakeñas 4 tacos","Natilla de coco La Abuela 300 g","Galleta Noel navideña 200 g","Mermelada de piña San Jorge 200 g","Gelatina Gelhada x 3 unidades","Salsa de tomate San Jorge 170 g","Mayonesa San Jorge 170 g","Atún en lomos en aceite Don Sancho 160 g","Arequipe Alpina 220 g","Masmelos de colores 120 g","Salchicha Ronda 360 g","Maní con sal La Especial 180 g"] }
 ];
@@ -345,10 +345,10 @@ const PRODUCTOS_ARMAR = [
 
 <header class="top">
   <div class="contenedor fila">
-    <a class="marca" href="#inicio" aria-label="Cooratiendas El Proveedor, inicio">
+    <a class="marca" href="#inicio" aria-label="Cooratiendas Olaya, inicio">
       <!-- Para usar tu logo: guarda el archivo como logo.png junto a esta página y quita los comentarios de la línea de abajo -->
       <!-- <img src="logo.png" alt=""> -->
-      <div><b>Cooratiendas</b><span>EL PROVEEDOR</span></div>
+      <div><b>Cooratiendas</b><span>OLAYA</span></div>
     </a>
     <nav class="menu" aria-label="Menú principal">
       <a href="#catalogo">Anchetas</a>
@@ -597,7 +597,7 @@ const PRODUCTOS_ARMAR = [
 <footer>
   <div class="contenedor">
     <p class="gracias">¡Feliz Navidad, vecino!</p>
-    <p><b>COORATIENDAS EL PROVEEDOR</b> · Calle 28 Sur #19F-21 Sur, Olaya Herrera, Bogotá · WhatsApp y teléfono: 321 377 1915</p>
+    <p><b>COORATIENDAS OLAYA</b> · Calle 28 Sur #19F-21 Sur, Olaya Herrera, Bogotá · WhatsApp y teléfono: 321 377 1915</p>
     <p class="legal">Prohíbase el expendio de bebidas embriagantes a menores de edad (Ley 124 de 1994). El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986). Las anchetas con vino solo se venden a mayores de 18 años.</p>
     <p>Precios en pesos colombianos. Las imágenes son de referencia. Productos sujetos a disponibilidad: si algo se agota, lo cambiamos por uno de igual o mayor valor y te avisamos antes.</p>
   </div>
@@ -786,7 +786,7 @@ const PRODUCTOS_ARMAR = [
     err.classList.add("oculto");
     const totalCant = carrito.reduce((s, i) => s + i.cant, 0);
     const total = carrito.reduce((s, i) => s + buscarA(i.id).precio * i.cant, 0);
-    let m = "¡Hola Cooratiendas El Proveedor! Quiero hacer este pedido:\n\n";
+    let m = "¡Hola Cooratiendas Olaya! Quiero hacer este pedido:\n\n";
     carrito.forEach(i => { const a = buscarA(i.id); m += "• " + i.cant + " x " + nombreCorto(a) + " – " + fmt(a.precio * i.cant) + "\n"; });
     m += "\nTotal: " + fmt(total) + (totalCant >= TIENDA.descuentoDesde ? " (antes del descuento por cantidad)" : "") + "\n";
     m += "\nNombre: " + nombre + "\nEntrega: " + entrega + (entrega === "Domicilio" ? " – " + dir : "");
@@ -935,7 +935,7 @@ const PRODUCTOS_ARMAR = [
   });
 
   /* ---------- General ---------- */
-  const saludo = "¡Hola Cooratiendas El Proveedor! Quiero información sobre las anchetas navideñas.";
+  const saludo = "¡Hola Cooratiendas Olaya! Quiero información sobre las anchetas navideñas.";
   $("#waFlot").href = waURL(saludo);
   $("#waGeneral").href = waURL(saludo);
   $("#precioMin").textContent = fmt(Math.min(...ANCHETAS.map(a => a.precio)));
