@@ -665,7 +665,10 @@ const PRODUCTOS_ARMAR = [
 {
   const $ = s => document.querySelector(s);
   const fmt = n => "$" + Math.round(n).toLocaleString("es-CO");
-  const waURL = txt => "https://wa.me/" + TIENDA.whatsapp + "?text=" + encodeURIComponent(txt);
+  // WhatsApp (sobre todo en computador) daña los emojis que llegan por el link y el mensaje puede no llegar: se quitan
+  const limpiarTexto = t => String(t).replace(/[\u{10000}-\u{10FFFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, "").replace(/ {2,}/g, " ");
+  const waURL = txt => "https://wa.me/" + TIENDA.whatsapp + "?text=" + encodeURIComponent(limpiarTexto(txt));
+  const fechaBonita = v => { const [a, m, d] = v.split("-"); return d + "/" + m + "/" + a; };
   const anunciar = t => { const a = $("#anuncio"); a.textContent = ""; setTimeout(() => a.textContent = t, 50); };
   const esBalde = a => /balde/i.test(a.presentacion);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -783,11 +786,11 @@ const PRODUCTOS_ARMAR = [
     err.classList.add("oculto");
     const totalCant = carrito.reduce((s, i) => s + i.cant, 0);
     const total = carrito.reduce((s, i) => s + buscarA(i.id).precio * i.cant, 0);
-    let m = "¡Hola Cooratiendas El Proveedor! 🎄 Quiero hacer este pedido:\n\n";
+    let m = "¡Hola Cooratiendas El Proveedor! Quiero hacer este pedido:\n\n";
     carrito.forEach(i => { const a = buscarA(i.id); m += "• " + i.cant + " x " + nombreCorto(a) + " – " + fmt(a.precio * i.cant) + "\n"; });
     m += "\nTotal: " + fmt(total) + (totalCant >= TIENDA.descuentoDesde ? " (antes del descuento por cantidad)" : "") + "\n";
     m += "\nNombre: " + nombre + "\nEntrega: " + entrega + (entrega === "Domicilio" ? " – " + dir : "");
-    if($("#pedFecha").value) m += "\nPara el día: " + $("#pedFecha").value;
+    if($("#pedFecha").value) m += "\nPara el día: " + fechaBonita($("#pedFecha").value);
     m += "\nPago: " + $("#pedPago").value;
     if($("#pedNotas").value.trim()) m += "\nNotas: " + $("#pedNotas").value.trim();
     abrirWA(m);
@@ -896,7 +899,7 @@ const PRODUCTOS_ARMAR = [
       '<div class="cuerpo"><h3>Matrimonio navideño</h3><span class="precio">$15.000 – $20.000</span>' +
       '<span class="resumen">Por ejemplo: vino, galletas y masmelos. Pregunta por las opciones disponibles.</span>' +
       '<button class="btn btn-wa" id="btnMatri" type="button">Preguntar por WhatsApp</button></div></article>';
-    $("#btnMatri").addEventListener("click", () => abrirWA("¡Hola! 🎄 Quiero información de los matrimonios navideños de $15.000 a $20.000. ¿Qué opciones tienen?"));
+    $("#btnMatri").addEventListener("click", () => abrirWA("¡Hola! Quiero información de los matrimonios navideños de $15.000 a $20.000. ¿Qué opciones tienen?"));
   }
 
   /* ---------- Arma tu ancheta ---------- */
@@ -905,7 +908,7 @@ const PRODUCTOS_ARMAR = [
     e.preventDefault();
     const sel = [...document.querySelectorAll("#checksArmar input:checked")].map(x => x.value);
     const otros = $("#armOtros").value.trim();
-    let m = "¡Hola! 🎁 Quiero armar una ancheta a mi gusto:\n\n";
+    let m = "¡Hola! Quiero armar una ancheta a mi gusto:\n\n";
     m += "Cantidad: " + (parseInt($("#armCant").value) || 1) + "\n";
     m += "Presupuesto por ancheta: " + $("#armPresupuesto").value + "\n";
     m += "Presentación: " + document.querySelector('input[name="armPres"]:checked').value + "\n";
@@ -921,18 +924,18 @@ const PRODUCTOS_ARMAR = [
     const emp = $("#empNombre").value.trim();
     if(!emp){ $("#empError").classList.remove("oculto"); $("#empNombre").focus(); return; }
     $("#empError").classList.add("oculto");
-    let m = "¡Hola! 🏢 Quiero una cotización de anchetas para empresa.\n\n";
+    let m = "¡Hola! Quiero una cotización de anchetas para empresa.\n\n";
     m += "Empresa: " + emp + "\n";
     if($("#empContacto").value.trim()) m += "Contacto: " + $("#empContacto").value.trim() + "\n";
     if($("#empCant").value) m += "Cantidad: " + $("#empCant").value + " anchetas\n";
     if($("#empPres").value.trim()) m += "Presupuesto por ancheta: " + $("#empPres").value.trim() + "\n";
-    if($("#empFecha").value) m += "Fecha de entrega: " + $("#empFecha").value + "\n";
+    if($("#empFecha").value) m += "Fecha de entrega: " + fechaBonita($("#empFecha").value) + "\n";
     if($("#empNotas").value.trim()) m += "Notas: " + $("#empNotas").value.trim() + "\n";
     abrirWA(m);
   });
 
   /* ---------- General ---------- */
-  const saludo = "¡Hola Cooratiendas El Proveedor! 🎄 Quiero información sobre las anchetas navideñas.";
+  const saludo = "¡Hola Cooratiendas El Proveedor! Quiero información sobre las anchetas navideñas.";
   $("#waFlot").href = waURL(saludo);
   $("#waGeneral").href = waURL(saludo);
   $("#precioMin").textContent = fmt(Math.min(...ANCHETAS.map(a => a.precio)));
