@@ -30,13 +30,6 @@
 }
 </script>
 <style>
-/*
-  VOZ: cálida, de vecino a vecino, con palabras de la Navidad colombiana (novena, aguinaldo, natilla).
-  IDEA: la vitrina navideña de la tienda del barrio: luces, moños y anchetas listas para regalar.
-  DIBUJO: una ancheta grande con moño, bolas colgando y estrella, sobre un fondo verde de noche con nieve.
-  COLOR Y LETRA: verde pino (marca), amarillo dorado (marca), rojo Navidad de acento; títulos en Fraunces, texto en Nunito.
-  ORDEN: portada con dibujo y cuenta regresiva, accesos por precio, catálogo, arma la tuya, empresas, matrimonios, info.
-*/
 :root{
   color-scheme:only light;
   --pino:#0d4d2b; --pino-osc:#08331c; --pino-cl:#e6f2ea;
@@ -209,7 +202,7 @@ table.comp thead th{background:var(--pino-cl);font-family:var(--titulo)}
 fieldset{border:0;padding:0;margin:0}
 legend{font-weight:800;font-size:15px;margin-bottom:8px;color:var(--texto);padding:0}
 
-/* Opciones tipo botón (domicilio / recoger, presentación) */
+/* Opciones tipo botón */
 .opciones{display:flex;flex-wrap:wrap;gap:10px}
 .opciones label{display:flex;align-items:center;gap:8px;border:2px solid #b9b09c;border-radius:14px;padding:10px 16px;font-weight:800;font-size:16px;cursor:pointer;margin:0;background:#fff;color:var(--texto);min-height:50px;flex:1 1 150px}
 .opciones input{accent-color:var(--pino);width:22px;height:22px;margin:0;flex:none}
@@ -264,24 +257,10 @@ footer .gracias{font-family:var(--titulo);font-size:28px;color:var(--oro);margin
 <body>
 <a class="saltar" href="#catalogo">Saltar al catálogo</a>
 
-<!-- =====================================================================
-     ✏️  CATÁLOGO: EDITA SOLO ESTA PARTE PARA CAMBIAR PRECIOS O AGREGAR ANCHETAS
-     ---------------------------------------------------------------------
-- Cada ancheta va entre llaves { ... } y separada por coma.
-- numero: el número que lleva la ancheta en la tienda (sale en la página). Puede ir "".
-- codigo: SOLO para control interno. NO sale en la página. Sirve para que no se
-       repitan anchetas: si dos tienen el mismo código o la misma lista de productos,
-       arriba de la página sale un aviso amarillo diciéndote cuáles son.
-- precio: solo números, sin puntos ni signo $ (ej: 55000).
-- presentacion: "Arreglo navideño", "Balde plástico 6 L", etc.
-- foto: nombre del archivo de la foto (ej: "ancheta1.jpg"). Si va "" sale un dibujo.
-- etiqueta: texto corto arriba de la foto ("Más vendida", "Nueva"...). Puede ir "".
-- Para agregar una ancheta nueva copia un bloque completo, pégalo y cambia los datos.
-     ===================================================================== -->
 <script>
 const TIENDA = {
-  whatsapp: "573213771915",          // número con 57 adelante, sin espacios ni +
-  descuentoDesde: 12                  // cantidad desde la que aplica descuento por volumen
+  whatsapp: "573213771915",
+  descuentoDesde: 12
 };
 
 const ANCHETAS = [
@@ -326,13 +305,10 @@ const ANCHETAS = [
     productos:["Vino Casa del Rhin manzana 750 ml","Duraznos Sudespensa 820 g","Galletas Crakeñas 4 tacos","Natilla de coco La Abuela 300 g","Galleta Noel navideña 200 g","Mermelada de piña San Jorge 200 g","Gelatina Gelhada x 3 unidades","Salsa de tomate San Jorge 170 g","Mayonesa San Jorge 170 g","Atún en lomos en aceite Don Sancho 160 g","Arequipe Alpina 220 g","Masmelos de colores 120 g","Salchicha Ronda 360 g","Maní con sal La Especial 180 g"] }
 ];
 
-/* Matrimonios navideños ($15.000 - $20.000). Agrega aquí cada uno igual que las anchetas.
-   Mientras esté vacío, la página muestra una tarjeta general para preguntar por WhatsApp. */
 const MATRIMONIOS = [
   // { id:"m1", nombre:"Matrimonio Clásico", precio:15000, productos:["Vino ...","Galletas ...","Masmelos ..."], foto:"" },
 ];
 
-/* Productos que salen en "Arma tu ancheta" (sin precio). Agrega o quita los que quieras. */
 const PRODUCTOS_ARMAR = [
   "Vino","Galletas Mi Día 3 tacos","Galleta navideña","Natilla","Arequipe",
   "Masmelos","Duraznos en almíbar","Mermelada","Gelatina x 3","Maní","Papas de paquete",
@@ -340,7 +316,6 @@ const PRODUCTOS_ARMAR = [
   "Arroz","Aceite","Azúcar","Panela","Chocolate de mesa","Pasta","Fríjol","Lenteja"
 ];
 </script>
-<!-- ============================ FIN DEL CATÁLOGO ============================ -->
 
 <div id="alertaAdmin" class="alerta-admin oculto" role="alert"></div>
 
@@ -350,16 +325,14 @@ const PRODUCTOS_ARMAR = [
 <header class="top">
   <div class="contenedor fila">
     <a class="marca" href="#inicio" aria-label="Cooratiendas Olaya, inicio">
-      <!-- Para usar tu logo: guarda el archivo como logo.png junto a esta página y quita los comentarios de la línea de abajo -->
-      <!-- <img src="logo.png" alt=""> -->
       <div><b>Cooratiendas</b><span>OLAYA</span></div>
     </a>
     <nav class="menu" aria-label="Menú principal">
       <a href="#catalogo">Anchetas</a>
-      <a href="#armar">Arma la tuya</a>
-      <a href="#empresas">Empresas</a>
       <a href="#matrimonios">Matrimonios</a>
       <a href="#licores">Licores</a>
+      <a href="#armar">Arma la tuya</a>
+      <a href="#empresas">Empresas</a>
       <a href="#info">Domicilios y pagos</a>
     </nav>
     <button class="btn btn-carrito" id="abrirCarrito" aria-haspopup="dialog">
@@ -391,25 +364,20 @@ const PRODUCTOS_ARMAR = [
             <radialGradient id="gLuz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
           </defs>
           <circle cx="210" cy="210" r="170" fill="url(#gLuz)"/>
-          <!-- bolas colgando -->
           <g class="bola"><line x1="70" y1="0" x2="70" y2="70" stroke="#e0a800" stroke-width="2"/><rect x="63" y="66" width="14" height="10" rx="2" fill="#c99700"/><circle cx="70" cy="96" r="22" fill="#b8102b"/><path d="M52 92q18 10 36 0" stroke="#ffcc2e" stroke-width="4" fill="none"/><circle cx="62" cy="88" r="5" fill="#fff" opacity=".5"/></g>
           <g class="bola b2"><line x1="350" y1="0" x2="350" y2="44" stroke="#e0a800" stroke-width="2"/><rect x="343" y="40" width="14" height="10" rx="2" fill="#c99700"/><circle cx="350" cy="70" r="22" fill="#ffcc2e"/><path d="M332 66q18 10 36 0" stroke="#0d4d2b" stroke-width="4" fill="none"/><circle cx="342" cy="62" r="5" fill="#fff" opacity=".6"/></g>
           <g class="bola b3"><line x1="300" y1="0" x2="300" y2="96" stroke="#e0a800" stroke-width="2"/><rect x="294" y="92" width="12" height="8" rx="2" fill="#c99700"/><circle cx="300" cy="114" r="15" fill="#fff"/><circle cx="295" cy="108" r="4" fill="#b8102b" opacity=".6"/></g>
-          <!-- productos -->
           <rect x="128" y="110" width="30" height="110" rx="8" fill="#5a0a19"/><rect x="134" y="92" width="18" height="28" rx="4" fill="#3d0711"/><rect x="128" y="150" width="30" height="34" fill="#ffcc2e"/><text x="143" y="172" font-size="11" text-anchor="middle" font-weight="900" fill="#5a0a19" font-family="Georgia">VINO</text>
           <rect x="164" y="130" width="64" height="84" rx="6" fill="#ffcc2e"/><rect x="164" y="148" width="64" height="20" fill="#b8102b"/><text x="196" y="162" font-size="11" text-anchor="middle" font-weight="900" fill="#fff" font-family="Georgia">NATILLA</text>
           <circle cx="262" cy="168" r="34" fill="#f2a33a"/><circle cx="262" cy="168" r="24" fill="#ffd27a"/><text x="262" y="173" font-size="11" text-anchor="middle" font-weight="900" fill="#7a3d00" font-family="Georgia">GALLETAS</text>
           <rect x="294" y="142" width="34" height="74" rx="5" fill="#0d4d2b"/><rect x="294" y="164" width="34" height="18" fill="#fff"/>
-          <!-- canasta -->
           <path d="M96 196h228l-22 132a14 14 0 0 1-14 12H132a14 14 0 0 1-14-12z" fill="url(#gCanasta)"/>
           <path d="M106 236h208M112 276h196M118 314h184" stroke="#5a0a19" stroke-width="3" opacity=".35"/>
           <rect x="86" y="186" width="248" height="24" rx="12" fill="#8c0b20"/>
           <rect x="86" y="190" width="248" height="10" rx="5" fill="#b8102b"/>
-          <!-- moño -->
           <path d="M210 222c-34-30-70-22-62 2s40 14 62-2zM210 222c34-30 70-22 62 2s-40 14-62-2z" fill="url(#gOro)"/>
           <path d="M204 230l-22 50 18-6 8 14 10-56zM216 230l22 50-18-6-8 14-10-56z" fill="#e0a800"/>
           <circle cx="210" cy="224" r="12" fill="#ffcc2e" stroke="#c99700" stroke-width="3"/>
-          <!-- estrella -->
           <path d="M230 30l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" fill="#ffcc2e"/>
           <circle cx="110" cy="40" r="3" fill="#fff"/><circle cx="390" cy="150" r="3" fill="#fff"/><circle cx="40" cy="200" r="2.5" fill="#fff"/>
         </svg>
@@ -475,6 +443,68 @@ const PRODUCTOS_ARMAR = [
       </div>
       <p class="resultado" id="resultado" aria-live="polite"></p>
       <div class="grilla" id="grilla"></div>
+    </div>
+  </section>
+
+  <!-- MATRIMONIOS -->
+  <section id="matrimonios" class="franja-oro" aria-labelledby="t-matri">
+    <div class="contenedor">
+      <p class="eyebrow">El detalle pequeño</p>
+      <h2 id="t-matri">Matrimonios navideños</h2>
+      <p class="sub">Perfectos para compañeros, vecinos, profesores o el amigo secreto. Entre $15.000 y $20.000.</p>
+      <div class="grilla" id="grillaMatri"></div>
+    </div>
+  </section>
+
+  <!-- LICORES -->
+  <section id="licores" class="franja" aria-labelledby="t-licores">
+    <div class="contenedor">
+      <p class="eyebrow">Para brindar</p>
+      <h2 id="t-licores">Licores</h2>
+      <p class="sub">Para acompañar la cena de Nochebuena y Año Nuevo.</p>
+      <p class="nota">Venta solo a mayores de 18 años. Prohíbase el expendio de bebidas embriagantes a menores de edad (Ley 124 de 1994). El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986).</p>
+      <div class="grilla grilla-licores">
+        <article class="tarjeta" aria-labelledby="l-1">
+          <div class="foto"><img src="licor-1.jpg" alt="Imagen de Buchanan's Deluxe 12 años" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-1">Buchanan's Deluxe 12 años</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-2">
+          <div class="foto"><img src="licor-2.jpg" alt="Imagen de Buchanan's Master" loading="lazy" width="800" height="599"></div>
+          <div class="cuerpo"><h3 id="l-2">Buchanan's Master</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-3">
+          <div class="foto"><img src="licor-3.jpg" alt="Imagen de Aguardiente Antioqueño 500 ml" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-3">Aguardiente Antioqueño 500 ml</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-4">
+          <div class="foto"><img src="licor-4.jpg" alt="Imagen de Cheers Crema de Ron Viejo de Caldas" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-4">Cheers Crema de Ron Viejo de Caldas</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-5">
+          <div class="foto"><img src="licor-5.jpg" alt="Imagen de Skyy Vodka" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-5">Skyy Vodka</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-6">
+          <div class="foto"><img src="licor-6.jpg" alt="Imagen de Something Special" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-6">Something Special</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-7">
+          <div class="foto"><img src="licor-7.jpg" alt="Imagen de Guaro Mule Aguardiente Antioqueño 1,05 L" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-7">Guaro Mule Aguardiente Antioqueño 1,05 L</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-8">
+          <div class="foto"><img src="licor-8.jpg" alt="Imagen de Chivas Regal Extra 13 años" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-8">Chivas Regal Extra 13 años</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-9">
+          <div class="foto"><img src="licor-9.jpg" alt="Imagen de Aguardiente Antioqueño Real" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-9">Aguardiente Antioqueño Real</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-10">
+          <div class="foto"><img src="licor-10.jpg" alt="Imagen de Don Julio Blanco" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-10">Don Julio Blanco</h3></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -556,68 +586,6 @@ const PRODUCTOS_ARMAR = [
       </form>
     </div>
   </section>
-
-  <!-- MATRIMONIOS -->
-  <section id="matrimonios" class="franja-oro" aria-labelledby="t-matri">
-    <div class="contenedor">
-      <p class="eyebrow">El detalle pequeño</p>
-      <h2 id="t-matri">Matrimonios navideños</h2>
-      <p class="sub">Perfectos para compañeros, vecinos, profesores o el amigo secreto. Entre $15.000 y $20.000.</p>
-      <div class="grilla" id="grillaMatri"></div>
-    </div>
-  </section>
-<!-- LICORES -->
-  <section id="licores" class="franja" aria-labelledby="t-licores">
-    <div class="contenedor">
-      <p class="eyebrow">Para brindar</p>
-      <h2 id="t-licores">Licores</h2>
-      <p class="sub">Para acompañar la cena de Nochebuena y Año Nuevo. </p>
-      <p class="nota">Venta solo a mayores de 18 años. Prohíbase el expendio de bebidas embriagantes a menores de edad (Ley 124 de 1994). El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986).</p>
-      <div class="grilla grilla-licores">
-        <article class="tarjeta" aria-labelledby="l-1">
-          <div class="foto"><img src="licor-1.jpg" alt="Imagen de Buchanan's Deluxe 12 años" loading="lazy" width="800" height="1068"></div>
-          <div class="cuerpo"><h3 id="l-1">Buchanan's Deluxe 12 años</h3></div>
-        </article>
-        <article class="tarjeta" aria-labelledby="l-2">
-          <div class="foto"><img src="licor-2.jpg" alt="Imagen de Buchanan's Master" loading="lazy" width="800" height="599"></div>
-          <div class="cuerpo"><h3 id="l-2">Buchanan's Master</h3></div>
-        </article>
-        <article class="tarjeta" aria-labelledby="l-3">
-          <div class="foto"><img src="licor-3.jpg" alt="Imagen de Aguardiente Antioqueño 500 ml" loading="lazy" width="800" height="1068"></div>
-          <div class="cuerpo"><h3 id="l-3">Aguardiente Antioqueño 500 ml</h3></div>
-        </article>
-        <article class="tarjeta" aria-labelledby="l-4">
-          <div class="foto"><img src="licor-4.jpg" alt="Imagen de Cheers Crema de Ron Viejo de Caldas" loading="lazy" width="800" height="1068"></div>
-          <div class="cuerpo"><h3 id="l-4">Cheers Crema de Ron Viejo de Caldas</h3></div>
-        </article>
-        <article class="tarjeta" aria-labelledby="l-5">
-          <div class="foto"><img src="licor-5.jpg" alt="Imagen de Skyy Vodka" loading="lazy" width="800" height="1068"></div>
-          <div class="cuerpo"><h3 id="l-5">Skyy Vodka</h3></div>
-        </article>
-        <article class="tarjeta" aria-labelledby="l-6">
-          <div class="foto"><img src="licor-6.jpg" alt="Imagen de Something Special" loading="lazy" width="800" height="1068"></div>
-          <div class="cuerpo"><h3 id="l-6">Something Special</h3></div>
-        </article>
-        <article class="tarjeta" aria-labelledby="l-7">
-          <div class="foto"><img src="licor-7.jpg" alt="Imagen de Guaro Mule Aguardiente Antioqueño 1,05 L" loading="lazy" width="800" height="1068"></div>
-          <div class="cuerpo"><h3 id="l-7">Guaro Mule Aguardiente Antioqueño 1,05 L</h3></div>
-        </article>
-        <article class="tarjeta" aria-labelledby="l-8">
-          <div class="foto"><img src="licor-8.jpg" alt="Imagen de Chivas Regal Extra 13 años" loading="lazy" width="800" height="1068"></div>
-          <div class="cuerpo"><h3 id="l-8">Chivas Regal Extra 13 años</h3></div>
-        </article>
-        <article class="tarjeta" aria-labelledby="l-9">
-          <div class="foto"><img src="licor-9.jpg" alt="Imagen de Aguardiente Antioqueño Real" loading="lazy" width="800" height="1068"></div>
-          <div class="cuerpo"><h3 id="l-9">Aguardiente Antioqueño Real</h3></div>
-        </article>
-        <article class="tarjeta" aria-labelledby="l-10">
-          <div class="foto"><img src="licor-10.jpg" alt="Imagen de Don Julio Blanco" loading="lazy" width="800" height="1068"></div>
-          <div class="cuerpo"><h3 id="l-10">Don Julio Blanco</h3></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
 
   <!-- INFORMACIÓN -->
   <section id="info" aria-labelledby="t-info">
@@ -722,14 +690,12 @@ const PRODUCTOS_ARMAR = [
 {
   const $ = s => document.querySelector(s);
   const fmt = n => "$" + Math.round(n).toLocaleString("es-CO");
-  // WhatsApp (sobre todo en computador) daña los emojis que llegan por el link y el mensaje puede no llegar: se quitan
   const limpiarTexto = t => String(t).replace(/[\u{10000}-\u{10FFFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, "").replace(/ {2,}/g, " ");
   const waURL = txt => "https://wa.me/" + TIENDA.whatsapp + "?text=" + encodeURIComponent(limpiarTexto(txt));
   const fechaBonita = v => { const [a, m, d] = v.split("-"); return d + "/" + m + "/" + a; };
   const anunciar = t => { const a = $("#anuncio"); a.textContent = ""; setTimeout(() => a.textContent = t, 50); };
   const esBalde = a => /balde/i.test(a.presentacion);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  // Nombre que ve el cliente y que va en el mensaje (el código interno NO se muestra)
   const nombreCorto = a => (a.numero ? "Ancheta #" + a.numero + " " : "") + a.nombre;
 
   function abrirWA(txt){
@@ -742,7 +708,6 @@ const PRODUCTOS_ARMAR = [
   $("#waAvisoLink").addEventListener("click", () => $("#waAviso").classList.add("oculto"));
   $("#waAvisoCerrar").addEventListener("click", () => $("#waAviso").classList.add("oculto"));
 
-  /* ---------- Revisión de duplicados (solo te avisa a ti si hay un error en el catálogo) ---------- */
   {
     const avisos = [], codigos = {}, listas = {};
     ANCHETAS.forEach(a => {
@@ -754,7 +719,6 @@ const PRODUCTOS_ARMAR = [
     if(avisos.length){ const b = $("#alertaAdmin"); b.textContent = "⚠ Revisa el catálogo: " + avisos.join(" · "); b.classList.remove("oculto"); }
   }
 
-  /* ---------- Luces y cuenta regresiva ---------- */
   {
     const col = ["#ff4d5e","#ffcc2e","#3ddc84","#5ab4ff","#ff9a3c"];
     let h = ""; for(let i = 0; i < 60; i++) h += '<span style="left:' + (i*34 + 12) + 'px;background:' + col[i%5] + ';color:' + col[i%5] + ';animation-delay:' + (-(i%4)*0.4) + 's"></span>';
@@ -773,7 +737,6 @@ const PRODUCTOS_ARMAR = [
   const mono = '<svg class="mono" viewBox="0 0 54 60" aria-hidden="true"><path d="M20 0h14v60l-7-6-7 6z" fill="#b8102b"/><path d="M27 18C14 4 2 8 6 16s14 6 21 2zM27 18C40 4 52 8 48 16s-14 6-21 2z" fill="#d6203c"/><circle cx="27" cy="18" r="5" fill="#8c0b20"/></svg>';
   const foto = (a, balde) => a.foto ? '<img src="' + esc(a.foto) + '" alt="Foto de la ancheta ' + esc(a.nombre) + '" loading="lazy" width="400" height="300">' : dibujo(balde);
 
-  /* ---------- Carrito ---------- */
   const TODOS = ANCHETAS.concat(MATRIMONIOS.map(m => Object.assign({presentacion:"Matrimonio navideño", etiqueta:"", numero:"", codigo:"", tipo:"matri"}, m)));
   const buscarA = id => TODOS.find(a => a.id === id);
   let carrito = [];
@@ -853,7 +816,6 @@ const PRODUCTOS_ARMAR = [
     abrirWA(m);
   });
 
-  /* ---------- Catálogo ---------- */
   let comparar = [];
   const etiquetaClase = t => /balde/i.test(t) ? " pino" : /complet/i.test(t) ? " oro" : "";
 
@@ -948,7 +910,6 @@ const PRODUCTOS_ARMAR = [
     agregar(id, 1); e.target.textContent = "✔ Agregada";
   });
 
-  /* ---------- Matrimonios ---------- */
   if(MATRIMONIOS.length){
     $("#grillaMatri").innerHTML = TODOS.filter(a => a.tipo === "matri").map(tarjeta).join("");
   } else {
@@ -959,7 +920,6 @@ const PRODUCTOS_ARMAR = [
     $("#btnMatri").addEventListener("click", () => abrirWA("¡Hola! Quiero información de los matrimonios navideños de $15.000 a $20.000. ¿Qué opciones tienen?"));
   }
 
-  /* ---------- Arma tu ancheta ---------- */
   $("#checksArmar").innerHTML = PRODUCTOS_ARMAR.map((p, i) => '<label for="pa' + i + '"><input type="checkbox" value="' + esc(p) + '" id="pa' + i + '"> ' + esc(p) + '</label>').join("");
   $("#formArmar").addEventListener("submit", e => {
     e.preventDefault();
@@ -975,7 +935,6 @@ const PRODUCTOS_ARMAR = [
     abrirWA(m);
   });
 
-  /* ---------- Empresas ---------- */
   $("#formEmpresa").addEventListener("submit", e => {
     e.preventDefault();
     const emp = $("#empNombre").value.trim();
@@ -991,7 +950,6 @@ const PRODUCTOS_ARMAR = [
     abrirWA(m);
   });
 
-  /* ---------- General ---------- */
   const saludo = "¡Hola Cooratiendas Olaya! Quiero información sobre las anchetas navideñas.";
   $("#waFlot").href = waURL(saludo);
   $("#waGeneral").href = waURL(saludo);
