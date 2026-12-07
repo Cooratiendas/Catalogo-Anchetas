@@ -11,8 +11,7 @@
 <meta property="og:title" content="Anchetas Navideñas 2026 – Cooratiendas Olaya">
 <meta property="og:description" content="Anchetas desde $27.000. Domicilio gratis cerca a Olaya. Pide por WhatsApp.">
 <meta property="og:locale" content="es_CO">
-<!-- Cuando tengas una foto bonita de las anchetas, súbela como portada.jpg y quita los comentarios de la línea de abajo -->
-<!-- <meta property="og:image" content="portada.jpg"> -->
+<meta property="og:image" content="ancheta10.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -254,7 +253,7 @@ footer a{color:var(--oro)}
 footer .gracias{font-family:var(--titulo);font-size:28px;color:var(--oro);margin:0 0 10px}
 .legal{border:2px solid var(--oro);border-radius:12px;padding:10px 14px;margin:14px 0;font-weight:800}
 
-  /* Licores: fotos verticales completas, sin recortar */
+/* Licores: fotos verticales completas, sin recortar */
 .grilla-licores{margin-top:22px}
 .grilla-licores .foto{aspect-ratio:3/4}
 .grilla-licores .foto img{object-fit:contain}
@@ -268,16 +267,16 @@ footer .gracias{font-family:var(--titulo);font-size:28px;color:var(--oro);margin
 <!-- =====================================================================
      ✏️  CATÁLOGO: EDITA SOLO ESTA PARTE PARA CAMBIAR PRECIOS O AGREGAR ANCHETAS
      ---------------------------------------------------------------------
-     - Cada ancheta va entre llaves { ... } y separada por coma.
-     - numero: el número que lleva la ancheta en la tienda (sale en la página). Puede ir "".
-     - codigo: SOLO para control interno. NO sale en la página. Sirve para que no se
+- Cada ancheta va entre llaves { ... } y separada por coma.
+- numero: el número que lleva la ancheta en la tienda (sale en la página). Puede ir "".
+- codigo: SOLO para control interno. NO sale en la página. Sirve para que no se
        repitan anchetas: si dos tienen el mismo código o la misma lista de productos,
        arriba de la página sale un aviso amarillo diciéndote cuáles son.
-     - precio: solo números, sin puntos ni signo $ (ej: 55000).
-     - presentacion: "Arreglo navideño", "Balde plástico 6 L", etc.
-     - foto: nombre del archivo de la foto (ej: "fotos/ancheta-4.jpg"). Si va "" sale un dibujo.
-     - etiqueta: texto corto arriba de la foto ("Más vendida", "Nueva"...). Puede ir "".
-     - Para agregar una ancheta nueva copia un bloque completo, pégalo y cambia los datos.
+- precio: solo números, sin puntos ni signo $ (ej: 55000).
+- presentacion: "Arreglo navideño", "Balde plástico 6 L", etc.
+- foto: nombre del archivo de la foto (ej: "ancheta1.jpg"). Si va "" sale un dibujo.
+- etiqueta: texto corto arriba de la foto ("Más vendida", "Nueva"...). Puede ir "".
+- Para agregar una ancheta nueva copia un bloque completo, pégalo y cambia los datos.
      ===================================================================== -->
 <script>
 const TIENDA = {
@@ -287,43 +286,43 @@ const TIENDA = {
 
 const ANCHETAS = [
   { id:"a1", numero:"", codigo:"", nombre:"Detalle Navideño", precio:27000,
-    presentacion:"Arreglo navideño", etiqueta:"Más vendida", foto:"",
+    presentacion:"Arreglo navideño", etiqueta:"Más vendida", foto:"ancheta1.jpg",
     productos:["Vino Candiotín manzana 750 ml","Masmelos Millows surtidos 35 g","Natilla Cooratiendas maracuyá 200 g","Galleta navideña Mi Día 180 g","Duraznos Pierrot 280 g","Salchicha Ronda 150 g"] },
 
   { id:"a2", numero:"", codigo:"", nombre:"Alegría Navideña", precio:33000,
-    presentacion:"Arreglo navideño", etiqueta:"", foto:"",
+    presentacion:"Arreglo navideño", etiqueta:"", foto:"ancheta2.jpg",
     productos:["Vino Candiotín manzana 750 ml","Arequipe Alquería 150 g","Duraznos Pierrot 280 g","Galleta dulce navideña 180 g","Natilla de arequipe 200 g","Galletas Mi Día 3 tacos","Maní salado Agronut 150 g"] },
 
   { id:"a3", numero:"", codigo:"", nombre:"Navidad Feliz", precio:43000,
-    presentacion:"Arreglo navideño", etiqueta:"", foto:"",
+    presentacion:"Arreglo navideño", etiqueta:"", foto:"ancheta3.jpg",
     productos:["Vino Candiotín manzana 750 ml","Galleta dulce navideña 180 g","Maní salado Agronut 150 g","Galletas Mi Día 3 tacos","Arequipe Alquería 150 g","Natilla tradicional 200 g","Salchicha Ronda 150 g","Mermelada San Jorge surtida 200 g","Gelatina Gelhada x 3 unidades"] },
 
   { id:"a4", numero:"4", codigo:"506", nombre:"Noche de Paz", precio:55000,
-    presentacion:"Arreglo navideño", etiqueta:"", foto:"",
+    presentacion:"Arreglo navideño", etiqueta:"", foto:"ancheta4.jpg",
     productos:["Vino Candiota moscatel 750 ml","Arequipe Alquería 150 g","Salchicha viena Rica 150 g","Masmelos de colores 120 g","Natilla tradicional 200 g","Maní con uvas Agronutty 150 g","Mermelada de piña Frugal 200 g","Duraznos Pierrot 280 g","Galletas Mi Día 3 tacos","Atún en lomos en aceite Don Sancho 160 g","Galleta navideña 180 g"] },
 
   { id:"a8", numero:"8", codigo:"510", nombre:"Balde Navideño", precio:56000,
-    presentacion:"Balde plástico 6 L (reutilizable)", etiqueta:"Trae balde", foto:"",
+    presentacion:"Balde plástico 6 L (reutilizable)", etiqueta:"Trae balde", foto:"ancheta5.jpg",
     productos:["Vino Candiota moscatel 750 ml","Masmelos 60 g","Maní salado Agronut 150 g","Gelatina Gelhada x 3 unidades","Galleta dulce navideña 180 g","Duraznos Pierrot 280 g","Atún en lomos en aceite Don Sancho 160 g","Natilla La Abuela 180 g","Arequipe Alquería 150 g"] },
 
   { id:"a5", numero:"5", codigo:"507", nombre:"Familia Unida", precio:70000,
-    presentacion:"Arreglo navideño", etiqueta:"", foto:"",
+    presentacion:"Arreglo navideño", etiqueta:"", foto:"ancheta6.jpg",
     productos:["Vino Candiota moscatel 750 ml","Galletas Mi Día 3 tacos","Papas naturales Margarita 105 g","Duraznos Sudespensa 820 g","Galleta navideña Cooratiendas 180 g","Natilla de arequipe Mi Día 200 g","Masmelos Millows figuritas 145 g","Salsa de tomate San Jorge 170 g","Mayonesa San Jorge 170 g","Mermelada de fresa San Jorge 200 g","Maní salado Fritolay 200 g","Gelatina Gelhada x 3 unidades"] },
 
   { id:"a6", numero:"6", codigo:"508", nombre:"Mercado Navideño", precio:80000,
-    presentacion:"Arreglo navideño", etiqueta:"", foto:"",
+    presentacion:"Arreglo navideño", etiqueta:"", foto:"ancheta7.jpg",
     productos:["Vino Candiota manzana 750 ml","Arequipe Alpina 220 g","Natilla Cooratiendas maracuyá 200 g","Masmelos de colores 120 g","Colaciones Panderitos 110 g","Salchicha Ronda 360 g","Mermelada de piña San Jorge 200 g","Duraznos Sudespensa 820 g","Galleta navideña Cooratiendas 180 g","Galletas Mi Día 3 tacos","Maní salado Fritolay 200 g","Gelatina x 3 unidades"] },
 
   { id:"a9", numero:"9", codigo:"511", nombre:"Balde Familiar", precio:82000,
-    presentacion:"Balde plástico 11 L (reutilizable)", etiqueta:"Trae balde", foto:"",
+    presentacion:"Balde plástico 11 L (reutilizable)", etiqueta:"Trae balde", foto:"ancheta8.jpg",
     productos:["Vino Canan manzana 750 ml","Duraznos Sudespensa 820 g","Galletas Mi Día 3 tacos","Natilla tres leches 200 g","Galleta dulce navideña 300 g","Arequipe Alquería 150 g","Gelatina Gelhada x 3 unidades","Mermelada de piña San Jorge 200 g","Masmelos de colores 120 g","Maní salado Fritolay 200 g","Atún en lomos en aceite Don Sancho 160 g"] },
 
   { id:"a7", numero:"7", codigo:"509", nombre:"Gran Celebración", precio:95000,
-    presentacion:"Arreglo navideño", etiqueta:"", foto:"",
+    presentacion:"Arreglo navideño", etiqueta:"", foto:"ancheta9.jpg",
     productos:["Vino Casa del Rhin manzana 750 ml","Duraznos Sudespensa 820 g","Galleta navideña Caravana 200 g","Galletas Mi Día 3 tacos","Arequipe Alpina 220 g","Sardinas Don Sancho 425 g","Natilla de arequipe Mi Día 200 g","Maní Moto original 180 g","Masmelos de colores 120 g","Salchicha viena Rica 150 g","Atún en lomos en aceite Don Sancho 160 g","Mermelada San Jorge 200 g","Salsa de tomate San Jorge 170 g","Mayonesa San Jorge 170 g"] },
 
   { id:"a10", numero:"10", codigo:"512", nombre:"Premium Cooratiendas", precio:116000,
-    presentacion:"Balde plástico 11 L (reutilizable)", etiqueta:"La más completa", foto:"",
+    presentacion:"Balde plástico 11 L (reutilizable)", etiqueta:"La más completa", foto:"ancheta10.jpg",
     productos:["Vino Casa del Rhin manzana 750 ml","Duraznos Sudespensa 820 g","Galletas Crakeñas 4 tacos","Natilla de coco La Abuela 300 g","Galleta Noel navideña 200 g","Mermelada de piña San Jorge 200 g","Gelatina Gelhada x 3 unidades","Salsa de tomate San Jorge 170 g","Mayonesa San Jorge 170 g","Atún en lomos en aceite Don Sancho 160 g","Arequipe Alpina 220 g","Masmelos de colores 120 g","Salchicha Ronda 360 g","Maní con sal La Especial 180 g"] }
 ];
 
@@ -877,7 +876,7 @@ const PRODUCTOS_ARMAR = [
       '</div></article>';
   }
 
-  const sinTilde = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const sinTilde = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   function pintarCatalogo(){
     const q = sinTilde($("#buscar").value.trim());
     const [pmin, pmax] = $("#fPrecio").value === "todos" ? [0, Infinity] : $("#fPrecio").value.split("-").map(Number);
