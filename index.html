@@ -254,6 +254,11 @@ footer a{color:var(--oro)}
 footer .gracias{font-family:var(--titulo);font-size:28px;color:var(--oro);margin:0 0 10px}
 .legal{border:2px solid var(--oro);border-radius:12px;padding:10px 14px;margin:14px 0;font-weight:800}
 
+  /* Licores: fotos verticales completas, sin recortar */
+.grilla-licores{margin-top:22px}
+.grilla-licores .foto{aspect-ratio:3/4}
+.grilla-licores .foto img{object-fit:contain}
+  
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -355,6 +360,7 @@ const PRODUCTOS_ARMAR = [
       <a href="#armar">Arma la tuya</a>
       <a href="#empresas">Empresas</a>
       <a href="#matrimonios">Matrimonios</a>
+      <a href="#licores">Licores</a>
       <a href="#info">Domicilios y pagos</a>
     </nav>
     <button class="btn btn-carrito" id="abrirCarrito" aria-haspopup="dialog">
@@ -561,6 +567,58 @@ const PRODUCTOS_ARMAR = [
       <div class="grilla" id="grillaMatri"></div>
     </div>
   </section>
+<!-- LICORES -->
+  <section id="licores" class="franja" aria-labelledby="t-licores">
+    <div class="contenedor">
+      <p class="eyebrow">Para brindar</p>
+      <h2 id="t-licores">Licores</h2>
+      <p class="sub">Para acompañar la cena de Nochebuena y Año Nuevo. </p>
+      <p class="nota">Venta solo a mayores de 18 años. Prohíbase el expendio de bebidas embriagantes a menores de edad (Ley 124 de 1994). El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986).</p>
+      <div class="grilla grilla-licores">
+        <article class="tarjeta" aria-labelledby="l-1">
+          <div class="foto"><img src="licor-1.jpg" alt="Imagen de Buchanan's Deluxe 12 años" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-1">Buchanan's Deluxe 12 años</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-2">
+          <div class="foto"><img src="licor-2.jpg" alt="Imagen de Buchanan's Master" loading="lazy" width="800" height="599"></div>
+          <div class="cuerpo"><h3 id="l-2">Buchanan's Master</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-3">
+          <div class="foto"><img src="licor-3.jpg" alt="Imagen de Aguardiente Antioqueño 500 ml" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-3">Aguardiente Antioqueño 500 ml</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-4">
+          <div class="foto"><img src="licor-4.jpg" alt="Imagen de Cheers Crema de Ron Viejo de Caldas" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-4">Cheers Crema de Ron Viejo de Caldas</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-5">
+          <div class="foto"><img src="licor-5.jpg" alt="Imagen de Skyy Vodka" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-5">Skyy Vodka</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-6">
+          <div class="foto"><img src="licor-6.jpg" alt="Imagen de Something Special" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-6">Something Special</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-7">
+          <div class="foto"><img src="licor-7.jpg" alt="Imagen de Guaro Mule Aguardiente Antioqueño 1,05 L" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-7">Guaro Mule Aguardiente Antioqueño 1,05 L</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-8">
+          <div class="foto"><img src="licor-8.jpg" alt="Imagen de Chivas Regal Extra 13 años" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-8">Chivas Regal Extra 13 años</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-9">
+          <div class="foto"><img src="licor-9.jpg" alt="Imagen de Aguardiente Antioqueño Real" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-9">Aguardiente Antioqueño Real</h3></div>
+        </article>
+        <article class="tarjeta" aria-labelledby="l-10">
+          <div class="foto"><img src="licor-10.jpg" alt="Imagen de Don Julio Blanco" loading="lazy" width="800" height="1068"></div>
+          <div class="cuerpo"><h3 id="l-10">Don Julio Blanco</h3></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
 
   <!-- INFORMACIÓN -->
   <section id="info" aria-labelledby="t-info">
